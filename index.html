@@ -5,466 +5,496 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080611">
-<title>VOIDBOUND COUNCIL | 250 MEMBERS</title>
+<title>Voidbound Council ♛</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
-:root {
-  --gold: #e9cb83;
-  --purple: #b59aff;
-  --text: #f4efff;
-  --muted: #aaa1bd;
-  --bg: #080611;
+html {
+  scroll-behavior:smooth;
 }
-
-html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Segoe UI", Arial, sans-serif;
-  overflow-x: hidden;
+  margin:0 !important;
+  padding:0 !important;
+  background:#080611 !important;
+  color:#f5efff;
+  font-family:"Segoe UI",Arial,sans-serif;
+  overflow-x:hidden;
 }
 
-/* COSMIC ATMOSPHERE */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -3;
+.vbc-page {
+  --gold:#e9cb83;
+  --purple:#b59aff;
+  --muted:#b9afca;
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  min-height:100vh;
+  overflow:hidden;
   background:
-    radial-gradient(ellipse at 50% 15%, #291a48 0%, transparent 42%),
-    radial-gradient(ellipse at 5% 65%, #211238 0%, transparent 40%),
-    radial-gradient(ellipse at 95% 85%, #17102e 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 25%,#291943 0%,transparent 48%),
+    radial-gradient(ellipse at 5% 75%,#201333 0%,transparent 45%),
     #080611;
+}
+
+.vbc-page * {
+  box-sizing:border-box;
 }
 
 /* FALLING VOID ORBS */
 
-#void-field {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
+.vbc-orbs {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
 }
 
-.orb {
-  position: absolute;
-  top: -45px;
-  width: var(--size);
-  height: var(--size);
-  left: var(--left);
-  border-radius: 50%;
-
+.vbc-orb {
+  position:absolute;
+  top:-35px;
+  left:var(--left);
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
   background:
     radial-gradient(circle at 30% 25%,
-      #eee3ff 0%,
-      #a78bfa 12%,
-      #6040a1 36%,
-      #24153e 65%,
+      #f4eaff 0%,
+      #b99aff 13%,
+      #7651bb 38%,
+      #281740 72%,
       #080611 100%);
-
   box-shadow:
-    inset -3px -4px 8px #05030c,
-    inset 2px 2px 5px #e4d5ff88,
-    0 0 10px #a78bfa77,
-    0 0 23px #8b5cf633;
-
-  opacity: 0;
-  animation:
-    descend var(--duration) linear var(--delay) infinite,
-    breathe 4s ease-in-out infinite alternate;
+    inset -3px -4px 7px #05030c,
+    inset 2px 2px 5px #e6d5ff99,
+    0 0 12px #ad8aff99,
+    0 0 24px #8b5cf644;
+  opacity:0;
+  animation:vbc-fall var(--duration) linear var(--delay) infinite;
 }
 
-.orb::after {
-  content: "";
-  position: absolute;
-  top: 18%;
-  left: 23%;
-  width: 18%;
-  height: 18%;
-  border-radius: 50%;
-  background: #fff;
-  filter: blur(2px);
-  opacity: .65;
+.vbc-orb::after {
+  content:"";
+  position:absolute;
+  top:18%;
+  left:23%;
+  width:17%;
+  height:17%;
+  background:white;
+  border-radius:50%;
+  filter:blur(2px);
 }
 
-@keyframes descend {
+@keyframes vbc-fall {
   0% {
-    transform: translate3d(0,-10vh,0);
-    opacity: 0;
+    transform:translate(0,-5vh);
+    opacity:0;
   }
-  12% { opacity: .75; }
-  85% { opacity: .65; }
+  12% { opacity:.8; }
+  85% { opacity:.65; }
   100% {
-    transform: translate3d(var(--drift),115vh,0);
-    opacity: 0;
+    transform:translate(var(--drift),110vh);
+    opacity:0;
   }
-}
-
-@keyframes breathe {
-  from { filter: brightness(.8); }
-  to { filter: brightness(1.35); }
 }
 
 /* NAVIGATION */
 
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  min-height: 65px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 7%;
-  background: rgba(8,6,17,.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid #a78bfa20;
+.vbc-nav {
+  position:relative;
+  z-index:3;
+  min-height:62px;
+  padding:13px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  background:#0a0713eF;
+  border-bottom:1px solid #a78bfa20;
 }
 
-.logo {
-  color: var(--gold);
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  white-space: nowrap;
+.vbc-logo {
+  color:var(--gold);
+  font-size:clamp(10px,2.5vw,15px);
+  font-weight:800;
+  letter-spacing:1px;
+  white-space:nowrap;
 }
 
-nav .links {
-  display: flex;
-  gap: 23px;
+.vbc-links {
+  display:flex;
+  align-items:center;
+  gap:clamp(9px,2.5vw,23px);
 }
 
-nav a {
-  text-decoration: none;
-  color: #d9d1e9;
-  font-size: 12px;
-  letter-spacing: 1px;
-  transition: .3s;
+.vbc-links a {
+  color:#ddd3ed;
+  text-decoration:none;
+  font-size:clamp(10px,2.4vw,13px);
 }
 
-nav a:hover { color: var(--gold); }
+.vbc-links a:hover {
+  color:var(--gold);
+}
+
+/* ALL CONTENT ABOVE ORBS */
+
+.vbc-content {
+  position:relative;
+  z-index:1;
+}
 
 /* HERO */
 
-.hero {
-  min-height: 76vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 75px 18px;
+.vbc-hero {
+  min-height:0;
+  padding:65px 15px 48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
 }
 
-.hero-inner { max-width: 900px; }
-
-.emblem {
-  font-size: 54px;
-  color: var(--gold);
-  display: inline-block;
-  filter: drop-shadow(0 0 18px #e9cb8377);
-  animation: royalFloat 4s ease-in-out infinite;
+.vbc-hero-inner {
+  width:100%;
+  max-width:850px;
 }
 
-@keyframes royalFloat {
-  50% { transform: translateY(-10px); }
+.vbc-crown {
+  font-size:48px;
+  color:var(--gold);
+  display:inline-block;
+  filter:drop-shadow(0 0 15px #e9cb8380);
+  animation:vbc-float 4s ease-in-out infinite;
 }
 
-.hero h1 {
-  font-size: clamp(29px,7vw,69px);
-  letter-spacing: clamp(1px,1vw,5px);
-  margin: 22px 0 12px;
-  white-space: nowrap;
-  background: linear-gradient(
-    110deg,#fff0be,#d4b36d,#b69aff,#fff0be
-  );
-  background-size: 250% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: shine 8s linear infinite;
+@keyframes vbc-float {
+  50% { transform:translateY(-9px); }
 }
 
-@keyframes shine {
-  to { background-position: 250% center; }
+.vbc-hero h1 {
+  margin:17px 0 10px;
+  font-size:clamp(25px,6.7vw,62px);
+  line-height:1.15;
+  letter-spacing:clamp(0px,.6vw,4px);
+  white-space:nowrap;
+  background:linear-gradient(110deg,#fff0bd,#d8b66f,#b69aff,#fff0bd);
+  background-size:250% auto;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:vbc-shine 9s linear infinite;
 }
 
-.hero h2 {
-  color: var(--purple);
-  font-size: clamp(12px,3vw,19px);
-  letter-spacing: 5px;
-  font-weight: 500;
+@keyframes vbc-shine {
+  to { background-position:250% center; }
 }
 
-.hero p {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.8;
-  margin-top: 20px;
+.vbc-subtitle {
+  color:var(--purple);
+  font-size:clamp(11px,2.7vw,18px);
+  letter-spacing:clamp(2px,.8vw,5px);
 }
 
-.hero .motto {
-  color: var(--gold);
-  font-style: italic;
-  letter-spacing: 1px;
+.vbc-hero p {
+  max-width:650px;
+  margin:17px auto 0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
 }
 
-.button {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 14px 29px;
-  border: 1px solid #d9b96e;
-  border-radius: 40px;
-  text-decoration: none;
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 2px;
-  transition: .3s;
+.vbc-hero .vbc-motto {
+  color:var(--gold);
+  font-style:italic;
+  font-size:15px;
+  margin-top:17px;
 }
 
-.button:hover {
-  background: var(--gold);
-  color: #100b18;
-  box-shadow: 0 0 25px #e9cb8366;
-  transform: translateY(-3px);
+.vbc-button {
+  display:inline-block;
+  margin-top:24px;
+  padding:13px 25px;
+  border:1px solid var(--gold);
+  border-radius:40px;
+  color:var(--gold);
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.vbc-button:hover {
+  background:var(--gold);
+  color:#100b18;
+  box-shadow:0 0 22px #e9cb8366;
 }
 
 /* SECTIONS */
 
-section {
-  padding: 72px 7%;
-  text-align: center;
+.vbc-section {
+  position:relative;
+  padding:38px 6%;
+  text-align:center;
+  scroll-margin-top:75px;
 }
 
-.section-title {
-  color: var(--gold);
-  font-size: clamp(21px,4vw,32px);
-  letter-spacing: 1.5px;
-  margin-bottom: 15px;
+.vbc-title {
+  color:var(--gold);
+  font-size:clamp(20px,4vw,30px);
+  letter-spacing:1px;
+  margin:0 0 10px;
 }
 
-.description {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
+.vbc-description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin:0 auto;
+  max-width:750px;
 }
 
-/* 250 MEMBERS FEATURE */
+/* 250 MEMBERS */
 
-.milestone {
-  max-width: 750px;
-  margin: 38px auto 0;
-  padding: 38px 15px;
-  background:
-    radial-gradient(ellipse at center,#34234c88,transparent 72%);
-  border-radius: 25px;
+.vbc-milestone {
+  max-width:720px;
+  margin:20px auto 0;
+  padding:22px 10px;
+  border-radius:20px;
+  background:radial-gradient(ellipse at center,#38254e99,transparent 72%);
 }
 
-.count {
-  font-size: clamp(85px,18vw,145px);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: 3px;
-  color: var(--gold);
-  text-shadow:
-    0 0 15px #e9cb8355,
-    0 0 55px #c49b4933;
+.vbc-count {
+  font-size:clamp(85px,19vw,140px);
+  line-height:1.05;
+  font-weight:900;
+  letter-spacing:4px;
+  color:var(--gold);
+  text-shadow:0 0 25px #e9cb8366;
 }
 
-.count-label {
-  font-size: clamp(16px,4vw,25px);
-  letter-spacing: 6px;
-  color: #d9c8ff;
-  margin-top: 12px;
+.vbc-count-label {
+  color:#dfd0ff;
+  font-size:clamp(15px,3.5vw,23px);
+  letter-spacing:5px;
+  margin-top:9px;
 }
 
-.established {
-  color: #9e94b0;
-  font-size: 13px;
-  letter-spacing: 2px;
-  margin-top: 18px;
+.vbc-date {
+  margin-top:13px;
+  color:#a69bb9;
+  font-size:12px;
+  letter-spacing:2px;
 }
 
-.milestone-note {
-  max-width: 600px;
-  margin: 30px auto 0;
-  line-height: 1.9;
-  color: #c7bdd7;
-  font-size: 14px;
+.vbc-milestone-text {
+  max-width:600px;
+  margin:20px auto 0;
+  font-size:13px;
+  color:#c9bfd8;
+  line-height:1.8;
 }
 
-/* FEATURE STRIP */
+/* FEATURE CARDS */
 
-.features {
-  max-width: 950px;
-  margin: 30px auto 0;
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
+.vbc-features {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  max-width:950px;
+  margin:20px auto 0;
 }
 
-.feature {
-  padding: 25px 12px;
-  background: linear-gradient(145deg,#211633aa,#100d1caa);
-  border: 1px solid #a78bfa20;
-  border-radius: 15px;
-  transition: .3s;
+.vbc-feature {
+  padding:20px 10px;
+  background:linear-gradient(145deg,#251a38cc,#100c1cdd);
+  border:1px solid #a78bfa28;
+  border-radius:15px;
+  transition:.3s;
 }
 
-.feature:hover {
-  transform: translateY(-5px);
-  border-color: #d9b96e77;
-  background: #211735;
+.vbc-feature:hover {
+  transform:translateY(-4px);
+  border-color:#e9cb8377;
 }
 
-.feature .icon {
-  font-size: 29px;
-  margin-bottom: 13px;
+.vbc-feature-icon {
+  font-size:27px;
+  margin-bottom:10px;
 }
 
-.feature h3 {
-  font-size: 13px;
-  color: var(--gold);
-  letter-spacing: 1px;
-  margin-bottom: 9px;
+.vbc-feature h3 {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:1px;
+  margin:0 0 8px;
 }
 
-.feature p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
+.vbc-feature p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin:0;
 }
 
 /* LEADERSHIP */
 
-.leadership {
-  max-width: 780px;
-  margin: 28px auto 0;
-  padding: 24px;
-  border-radius: 18px;
-  background: #171124cc;
-  border: 1px solid #a78bfa25;
+.vbc-leaders {
+  max-width:760px;
+  margin:19px auto 0;
+  padding:12px 20px;
+  border:1px solid #a78bfa30;
+  border-radius:15px;
+  background:#171124d9;
 }
 
-.leader {
-  padding: 15px 5px;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #ded5eb;
+.vbc-leader {
+  padding:12px 3px;
+  color:#e0d6ee;
+  font-size:13px;
+  line-height:1.7;
 }
 
-.leader strong {
-  color: var(--gold);
-  font-weight: 600;
+.vbc-leader strong {
+  color:var(--gold);
+}
+
+/* MILESTONE STORY */
+
+.vbc-story {
+  max-width:720px;
+  margin:auto;
+  padding:18px 15px;
+  border-radius:15px;
+  background:#17112488;
+}
+
+.vbc-story p {
+  color:#c9bfd8;
+  font-size:13px;
+  line-height:1.8;
 }
 
 /* SPECIAL THANKS */
 
-.thanks {
-  max-width: 760px;
-  margin: 28px auto 0;
-  padding: 34px 20px;
-  border-radius: 20px;
+.vbc-thanks {
+  max-width:740px;
+  margin:19px auto 0;
+  padding:27px 17px;
+  border-radius:18px;
   background:
-    radial-gradient(ellipse at top,#42305288,transparent 75%),
+    radial-gradient(ellipse at top,#49345477,transparent 75%),
     #151020;
-  border: 1px solid #d9b96e55;
-  box-shadow: 0 0 35px #d9b96e0d;
+  border:1px solid #d9b96e66;
 }
 
-.thanks-icon {
-  font-size: 35px;
-  margin-bottom: 12px;
+.vbc-thanks-icon {
+  font-size:32px;
+  margin-bottom:10px;
 }
 
-.thanks h3 {
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-size: 19px;
+.vbc-thanks h3 {
+  color:var(--gold);
+  font-size:18px;
+  letter-spacing:3px;
+  margin:0;
 }
 
-.thanks .name {
-  color: var(--purple);
-  font-size: 23px;
-  font-weight: bold;
-  margin: 18px 0;
+.vbc-thanks-name {
+  color:var(--purple);
+  font-size:22px;
+  font-weight:bold;
+  margin:15px 0;
 }
 
-.thanks p {
-  color: #c9bedb;
-  font-size: 14px;
-  line-height: 1.9;
+.vbc-thanks p {
+  color:#d0c5df;
+  font-size:13px;
+  line-height:1.8;
+  margin:8px auto 0;
+  max-width:610px;
 }
 
-/* FINAL QUOTE */
+/* QUOTE */
 
-.quote {
-  max-width: 800px;
-  margin: 25px auto;
-  color: #dfd0fa;
-  font-size: clamp(17px,3.5vw,24px);
-  line-height: 1.9;
-  font-style: italic;
+.vbc-quote {
+  max-width:750px;
+  margin:15px auto 0;
+  color:#ded0f8;
+  font-size:clamp(16px,3.5vw,23px);
+  font-style:italic;
+  line-height:1.8;
 }
 
-.quote-author {
-  color: var(--gold);
-  font-size: 13px;
-  letter-spacing: 2px;
-  margin-top: 18px;
+.vbc-author {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:2px;
+  margin-top:12px;
 }
 
 /* FOOTER */
 
-footer {
-  padding: 42px 15px;
-  text-align: center;
-  background: #07050e;
-  border-top: 1px solid #a78bfa20;
+.vbc-footer {
+  position:relative;
+  z-index:1;
+  padding:28px 12px;
+  text-align:center;
+  background:#07050e;
+  border-top:1px solid #a78bfa20;
 }
 
-footer strong {
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-size: 17px;
+.vbc-footer strong {
+  color:var(--gold);
+  font-size:16px;
+  letter-spacing:2px;
 }
 
-footer p {
-  color: #9187a3;
-  font-size: 11px;
-  line-height: 2;
-  margin-top: 8px;
+.vbc-footer p {
+  color:#958aa8;
+  font-size:11px;
+  line-height:1.9;
+  margin:7px 0 0;
 }
 
 /* MOBILE */
 
 @media(max-width:600px) {
-  nav { padding: 15px 4%; }
-  nav .links { gap: 11px; }
-  nav a { font-size: 10px; letter-spacing: 0; }
-  .logo { font-size: 11px; letter-spacing: 1px; }
-  section { padding: 55px 5%; }
-  .hero { min-height: 70vh; }
-  .features { grid-template-columns: 1fr; gap: 11px; }
-  .feature { padding: 18px; }
-  .count-label { letter-spacing: 4px; }
-  .leadership { padding: 16px; }
-  .hero h1 { letter-spacing: 0; }
+  .vbc-nav {
+    padding:13px 3%;
+  }
+
+  .vbc-links {
+    gap:10px;
+  }
+
+  .vbc-section {
+    padding:30px 5%;
+  }
+
+  .vbc-hero {
+    padding:52px 10px 38px;
+  }
+
+  .vbc-features {
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+
+  .vbc-feature {
+    padding:15px 10px;
+  }
+
+  .vbc-count-label {
+    letter-spacing:3px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+  .vbc-orb,.vbc-crown,.vbc-hero h1 {
+    animation:none !important;
   }
 }
 </style>
@@ -472,187 +502,240 @@ footer p {
 
 <body>
 
-<div id="void-field"></div>
+<div class="vbc-page">
 
-<nav>
-  <div class="logo">♛ VOIDBOUND COUNCIL</div>
-  <div class="links">
-    <a href="#about">ABOUT</a>
-    <a href="#council">COUNCIL</a>
-    <a href="#thanks">THANKS</a>
-  </div>
-</nav>
+  <div class="vbc-orbs" id="vbc-orbs"></div>
 
-<!-- HERO -->
-
-<header class="hero">
-  <div class="hero-inner">
-    <div class="emblem">♛</div>
-
-    <h1>VOIDBOUND COUNCIL</h1>
-    <h2>LOST SOMEWHERE IN THE VOID</h2>
-
-    <p>A little corner where chess meets friendship, ideas, late nights and a little chaos.</p>
-
-    <p class="motto">"Guided by purpose. United by mind."</p>
-
-    <a class="button" href="#about">DISCOVER OUR WORLD ✦</a>
-  </div>
-</header>
-
-<!-- MILESTONE -->
-
-<section id="about">
-  <h2 class="section-title">A LEGACY IN THE MAKING</h2>
-  <p class="description">Different paths. One community. Countless memories.</p>
-
-  <div class="milestone">
-    <div class="count">250</div>
-    <div class="count-label">MEMBERS STRONG</div>
-    <div class="established">EST. AUGUST 30, 2026</div>
-
-    <p class="milestone-note">
-      Every member is a part of this story. Not just a chess club,
-      but a community built on friendship, loyalty, competition and connection.
-    </p>
-  </div>
-</section>
-
-<!-- IDENTITY -->
-
-<section>
-  <h2 class="section-title">MORE THAN JUST CHESS</h2>
-  <p class="description">Three elements. One extraordinary community.</p>
-
-  <div class="features">
-
-    <div class="feature">
-      <div class="icon">♟</div>
-      <h3>THE GAME</h3>
-      <p>Strategy, competition and the spirit of improvement.</p>
+  <nav class="vbc-nav">
+    <div class="vbc-logo">♛ VOIDBOUND COUNCIL</div>
+    <div class="vbc-links">
+      <a href="#about">ABOUT</a>
+      <a href="#council">COUNCIL</a>
+      <a href="#thanks">THANKS</a>
     </div>
+  </nav>
 
-    <div class="feature">
-      <div class="icon">✦</div>
-      <h3>THE PEOPLE</h3>
-      <p>Friendship, conversations and memories that matter.</p>
-    </div>
+  <main class="vbc-content">
 
-    <div class="feature">
-      <div class="icon">♛</div>
-      <h3>THE COUNCIL</h3>
-      <p>Leadership, unity, loyalty and a shared identity.</p>
-    </div>
+    <!-- HERO -->
 
-  </div>
-</section>
+    <header class="vbc-hero">
+      <div class="vbc-hero-inner">
+        <div class="vbc-crown">♛</div>
 
-<!-- LEADERSHIP -->
+        <h1>VOIDBOUND COUNCIL</h1>
 
-<section id="council">
-  <h2 class="section-title">THE HIGH COUNCIL</h2>
-  <p class="description">The leadership behind the Voidbound journey.</p>
+        <div class="vbc-subtitle">
+          LOST SOMEWHERE IN THE VOID
+        </div>
 
-  <div class="leadership">
+        <p>
+          A little corner where chess meets friendship, ideas,
+          late nights and a little chaos.
+        </p>
 
-    <div class="leader">
-      ♛ <strong>OWNER / FOUNDER:</strong> Voidbound-darsh
-    </div>
+        <p class="vbc-motto">
+          "Guided by purpose. United by mind."
+        </p>
 
-    <div class="leader">
-      ♛ <strong>CO-OWNER:</strong> Mid-KnightMare-25
-    </div>
+        <a href="#about" class="vbc-button">
+          DISCOVER OUR WORLD ✦
+        </a>
+      </div>
+    </header>
 
-    <div class="leader">
-      ⚔ <strong>SENIOR SUPER ADMINS:</strong>
-      ItzzClassy & THE_BLOOD_MOON_KING_369
-    </div>
+    <!-- MEMBERS -->
 
-  </div>
-</section>
+    <section class="vbc-section" id="about">
 
-<!-- JOURNEY -->
+      <h2 class="vbc-title">A LEGACY IN THE MAKING</h2>
 
-<section>
-  <h2 class="section-title">250 MEMBERS. ONE LEGACY.</h2>
+      <p class="vbc-description">
+        Different paths. One community. Countless memories.
+      </p>
 
-  <p class="description">
-    From August 30, 2026, to a family of 250 members,
-    every conversation, game and connection has shaped our journey.
-    The milestone is ours. The memories belong to everyone.
-  </p>
-</section>
+      <div class="vbc-milestone">
 
-<!-- APPRECIATION -->
+        <div class="vbc-count">250</div>
 
-<section id="thanks">
-  <h2 class="section-title">A MOMENT OF APPRECIATION</h2>
+        <div class="vbc-count-label">
+          MEMBERS STRONG
+        </div>
 
-  <div class="thanks">
-    <div class="thanks-icon">✦ 👑 ✦</div>
+        <div class="vbc-date">
+          ESTABLISHED AUGUST 30, 2026
+        </div>
 
-    <h3>SPECIAL THANKS</h3>
+        <p class="vbc-milestone-text">
+          Every member is part of this story. Not just a chess
+          club, but a community built on friendship, loyalty,
+          competition and connection.
+        </p>
 
-    <div class="name">@Official Blogger</div>
+      </div>
+    </section>
 
-    <p>
-      For helping Voidbound Council reach the incredible
-      <strong>250 MEMBERS</strong> milestone.
-      Your support, dedication and contribution deserve
-      our sincere appreciation.
-    </p>
+    <!-- IDENTITY -->
 
-    <p style="color:#e9cb83;margin-top:16px">
-      Every achievement has people behind it. Thank you
-      for being part of our story. ♛
-    </p>
-  </div>
-</section>
+    <section class="vbc-section">
 
-<!-- PHILOSOPHY -->
+      <h2 class="vbc-title">MORE THAN JUST CHESS</h2>
 
-<section>
-  <h2 class="section-title">THE VOIDBOUND SPIRIT</h2>
+      <p class="vbc-description">
+        Three elements. One extraordinary community.
+      </p>
 
-  <div class="quote">
-    "Enter the Void. Find your people. Leave a mark."
-    <br>
-    "Same sky. Different paths. Still here."
-  </div>
+      <div class="vbc-features">
 
-  <div class="quote-author">— VOIDBOUND-DARSH ♛</div>
-</section>
+        <div class="vbc-feature">
+          <div class="vbc-feature-icon">♟</div>
+          <h3>THE GAME</h3>
+          <p>Strategy, competition and the spirit of improvement.</p>
+        </div>
 
-<footer>
-  <strong>♛ VOIDBOUND COUNCIL ♛</strong>
-  <p>LOST SOMEWHERE IN THE VOID</p>
-  <p>ESTABLISHED AUGUST 30, 2026 · 250 MEMBERS STRONG</p>
-  <p>MADE WITH ♡ FOR THE VOIDBOUND FAMILY</p>
-  <p>© 2026 VOIDBOUND COUNCIL</p>
-</footer>
+        <div class="vbc-feature">
+          <div class="vbc-feature-icon">✦</div>
+          <h3>THE PEOPLE</h3>
+          <p>Friendship, conversations and memories that matter.</p>
+        </div>
+
+        <div class="vbc-feature">
+          <div class="vbc-feature-icon">♛</div>
+          <h3>THE COUNCIL</h3>
+          <p>Leadership, unity, loyalty and a shared identity.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+
+    <section class="vbc-section" id="council">
+
+      <h2 class="vbc-title">THE HIGH COUNCIL</h2>
+
+      <p class="vbc-description">
+        The leadership behind the Voidbound journey.
+      </p>
+
+      <div class="vbc-leaders">
+
+        <div class="vbc-leader">
+          ♛ <strong>OWNER / FOUNDER:</strong> Voidbound-darsh
+        </div>
+
+        <div class="vbc-leader">
+          ♛ <strong>CO-OWNER:</strong> Mid-KnightMare-25
+        </div>
+
+        <div class="vbc-leader">
+          ⚔ <strong>SENIOR SUPER ADMINS:</strong>
+          ItzzClassy &amp; THE_BLOOD_MOON_KING_369
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STORY -->
+
+    <section class="vbc-section">
+
+      <h2 class="vbc-title">250 MEMBERS. ONE LEGACY.</h2>
+
+      <div class="vbc-story">
+        <p>
+          From August 30, 2026, to a family of 250 members,
+          every game, conversation and connection has shaped
+          our journey. The milestone is ours. The memories
+          belong to everyone. And the journey continues.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- THANKS -->
+
+    <section class="vbc-section" id="thanks">
+
+      <h2 class="vbc-title">A MOMENT OF APPRECIATION</h2>
+
+      <div class="vbc-thanks">
+
+        <div class="vbc-thanks-icon">✦ 👑 ✦</div>
+
+        <h3>SPECIAL THANKS</h3>
+
+        <div class="vbc-thanks-name">
+          @Official Blogger
+        </div>
+
+        <p>
+          For helping Voidbound Council reach the incredible
+          250 MEMBERS milestone. Your support, dedication and
+          contribution deserve our sincere appreciation.
+        </p>
+
+        <p style="color:#e9cb83">
+          Every achievement has people behind it.
+          Thank you for being part of our story. ♛
+        </p>
+
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+
+    <section class="vbc-section">
+
+      <h2 class="vbc-title">THE VOIDBOUND SPIRIT</h2>
+
+      <div class="vbc-quote">
+        "Enter the Void. Find your people. Leave a mark."
+        <br>
+        "Same sky. Different paths. Still here."
+      </div>
+
+      <div class="vbc-author">
+        — VOIDBOUND-DARSH ♛
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="vbc-footer">
+    <strong>♛ VOIDBOUND COUNCIL ♛</strong>
+    <p>LOST SOMEWHERE IN THE VOID</p>
+    <p>EST. AUGUST 30, 2026 · 250 MEMBERS STRONG</p>
+    <p>MADE WITH ♡ FOR THE VOIDBOUND FAMILY</p>
+    <p>© 2026 VOIDBOUND COUNCIL</p>
+  </footer>
+
+</div>
 
 <script>
-/* CREATE 12 SLOWLY FALLING VOID BALLS */
+/* EXACTLY 12 MINIATURE FALLING VOID ORBS */
 
-const field = document.getElementById("void-field");
+(function() {
+  const field = document.getElementById("vbc-orbs");
 
-for(let i = 0; i < 12; i++) {
-  const orb = document.createElement("div");
+  for(let i = 0; i < 12; i++) {
+    const orb = document.createElement("div");
 
-  orb.className = "orb";
+    orb.className = "vbc-orb";
 
-  const size = 9 + Math.random() * 13;
+    const size = 8 + Math.random() * 11;
 
-  orb.style.setProperty("--size", size + "px");
-  orb.style.setProperty("--left", (Math.random() * 100) + "%");
-  orb.style.setProperty("--duration", (22 + Math.random() * 20) + "s");
-  orb.style.setProperty("--delay", (-Math.random() * 40) + "s");
-  orb.style.setProperty("--drift", (-65 + Math.random() * 130) + "px");
+    orb.style.setProperty("--size",size + "px");
+    orb.style.setProperty("--left",Math.random()*100 + "%");
+    orb.style.setProperty("--duration",25 + Math.random()*20 + "s");
+    orb.style.setProperty("--delay",-Math.random()*40 + "s");
+    orb.style.setProperty("--drift",-55 + Math.random()*110 + "px");
 
-  field.appendChild(orb);
-}
+    field.appendChild(orb);
+  }
+})();
 </script>
 
 </body>
 </html>
-
